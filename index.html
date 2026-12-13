@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duka Link - Business & AI Manager</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root { --primary: #0f766e; --primary-dark: #115e59; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --danger: #dc2626; --success: #16a34a; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header { background: var(--primary); color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 18px; }
+    .lang-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 5px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .container { max-width: 540px; margin: 14px auto; padding: 0 12px; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card h2 { margin: 0 0 10px; font-size: 16px; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .stat-val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    input, select { width: 100%; padding: 10px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: white; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--primary); color: white; margin-top: 4px; }
+    .btn-secondary { background: #0f172a; color: white; margin-top: 8px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+    .list-item:last-child { border-bottom: none; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-low { background: #fee2e2; color: var(--danger); }
+    .badge-ok { background: #dcfce7; color: var(--success); }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 6px 0; z-index: 20; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 4px; }
+    .nav button.active { color: var(--primary); }
+    .nav button span.ico { font-size: 18px; margin-bottom: 2px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .ai-box { background: #f0fdfa; border: 1px solid #99f6e4; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; white-space: pre-line; margin-top: 10px; }
+    .plan-banner { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .pay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .pill { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; color: #334155; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏪 Duka Link</h1>
+  <button class="lang-btn" onclick="toggleLang()" id="langBtn">SW / EN</button>
+</header>
+
+<div class="container">
+  <div class="plan-banner">
+    <span id="planStatusText">Plan: Free Starter</span>
+    <button onclick="showTab('pro')" style="background:#92400e;color:white;border:none;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;" data-en="Upgrade" data-sw="Lipia Pro">Upgrade</button>
+  </div>
+
+  <!-- 1. PERFORMANCE DASHBOARD -->
+  <div id="tab-dash" class="section active">
+    <div class="card">
+      <h2 data-en="Business Performance Summary" data-sw="Muhtasari wa Biashara">Business Performance Summary</h2>
+      <div class="grid-2">
+        <div class="stat-box"><div class="stat-label" data-en="Total Income" data-sw="Mapato Yote">Total Income</div><div class="stat-val" id="dashIncome">TZS 0</div></div>
+        <div class="stat-box"><div class="stat-label" data-en="Total Expenses" data-sw="Matumizi Yote">Total Expenses</div><div class="stat-val" id="dashExpense">TZS 0</div></div>
+        <div class="stat-box"><div class="stat-label" data-en="Net Profit / Loss" data-sw="Faida / Hasara">Net Profit / Loss</div><div class="stat-val" id="dashProfit">TZS 0</div></div>
+        <div class="stat-box"><div class="stat-label" data-en="Customer Debt (Deni)" data-sw="Madeni ya Wateja">Customer Debt (Deni)</div><div class="stat-val" id="dashDebt">TZS 0</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="Low Stock & Alerts" data-sw="Tahadhari za Mzigo (Stock)">Low Stock & Alerts</h2>
+      <div id="dashAlerts" style="font-size:13px;color:var(--muted);">No alerts right now.</div>
+    </div>
+    <div class="card">
+      <h2 data-en="Top Selling Products" data-sw="Bidhaa Zinazouzwa Zaidi">Top Selling Products</h2>
+      <div id="dashTopProducts" style="font-size:13px;color:var(--muted);">No sales recorded yet.</div>
+    </div>
+  </div>
+
+  <!-- 2. SALES & FINANCIAL MANAGEMENT -->
+  <div id="tab-sales" class="section">
+    <div class="card">
+      <h2 data-en="Record Sale or Expense" data-sw="Rekodi Mauzo au Matumizi">Record Sale or Expense</h2>
+      <select id="txType">
+        <option value="sale">Sale / Income (Mauzo / Mapato)</option>
+        <option value="expense">Business Expense (Matumizi)</option>
+      </select>
+      <input type="text" id="txItem" placeholder="Product or Expense Name (e.g. Sukari 1kg / Rent)" />
+      <div class="grid-2">
+        <input type="number" id="txQty" placeholder="Qty (Idadi)" value="1" />
+        <input type="number" id="txAmount" placeholder="Total TZS (Kiasi)" />
+      </div>
+      <select id="txMethod">
+        <option value="Cash">Cash (Taslimu)</option>
+        <option value="M-Pesa">M-Pesa (Vodacom)</option>
+        <option value="Mixx by Yas">Mixx by Yas (Tigo Pesa)</option>
+        <option value="Airtel Money">Airtel Money</option>
+        <option value="HaloPesa">HaloPesa (Halotel)</option>
+        <option value="T-Pesa">T-Pesa (TTCL)</option>
+        <option value="Visa / Mastercard / Bank">Visa / Mastercard / Bank</option>
+        <option value="Credit / Deni">Unpaid Credit (Deni)</option>
+      </select>
+      <input type="text" id="txCustomer" placeholder="Customer Name (Optional / Kwa Deni)" />
+      <button class="btn" onclick="addTransaction()" data-en="Save Record" data-sw="Hifadhi Rekodi">Save Record</button>
+    </div>
+    <div class="card">
+      <h2 data-en="Recent Transactions" data-sw="Miamala ya Hivi Karibuni">Recent Transactions</h2>
+      <div id="txList"></div>
+    </div>
+  </div>
+
+  <!-- 3. INVENTORY MANAGEMENT -->
+  <div id="tab-stock" class="section">
+    <div class="card">
+      <h2 data-en="Add / Update Inventory" data-sw="Ongeza Bidhaa Stoo">Add / Update Inventory</h2>
+      <input type="text" id="prodName" placeholder="Product Name (Jina la Bidhaa)" />
+      <div class="grid-2">
+        <input type="number" id="prodBuy" placeholder="Buying Price (Bei ya Kununua)" />
+        <input type="number" id="prodSell" placeholder="Selling Price (Bei ya Kuuza)" />
+      </div>
+      <div class="grid-2">
+        <input type="number" id="prodQty" placeholder="Stock Qty (Idadi Iliyopo)" />
+        <input type="number" id="prodAlert" placeholder="Low Alert At (Tahadhari)" value="5" />
+      </div>
+      <button class="btn" onclick="addProduct()" data-en="Save Product" data-sw="Hifadhi Bidhaa">Save Product</button>
+    </div>
+    <div class="card">
+      <h2 data-en="Current Stock Levels" data-sw="Mzigo Uliopo Stoo">Current Stock Levels</h2>
+      <div id="stockList"></div>
+    </div>
+  </div>
+
+  <!-- 4. CUSTOMER MANAGEMENT -->
+  <div id="tab-cust" class="section">
+    <div class="card">
+      <h2 data-en="Customer & Credit (Deni) Log" data-sw="Wateja na Madeni">Customer & Credit (Deni) Log</h2>
+      <input type="text" id="custName" placeholder="Customer Name (Jina la Mteja)" />
+      <input type="tel" id="custPhone" placeholder="Phone (07...)" />
+      <input type="number" id="custDebt" placeholder="Unpaid Balance TZS (Deni)" value="0" />
+      <select id="custRating">
+        <option value="5">⭐⭐⭐⭐⭐ Excellent Customer</option>
+        <option value="4">⭐⭐⭐⭐ Good Customer</option>
+        <option value="3">⭐⭐⭐ Average / Slow Payer</option>
+      </select>
+      <input type="text" id="custNote" placeholder="Feedback or Notes (Maoni ya Mteja)" />
+      <button class="btn" onclick="addCustomer()" data-en="Save Customer" data-sw="Hifadhi Mteja">Save Customer</button>
+    </div>
+    <div class="card">
+      <h2 data-en="Customer Directory" data-sw="Orodha ya Wateja">Customer Directory</h2>
+      <div id="custList"></div>
+    </div>
+  </div>
+
+  <!-- 5. AI BUSINESS ASSISTANT -->
+  <div id="tab-ai" class="section">
+    <div class="card">
+      <h2 data-en="🤖 Duka AI Business Advisor" data-sw="🤖 Mshauri wa Biashara wa AI">🤖 Duka AI Business Advisor</h2>
